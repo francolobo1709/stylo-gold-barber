@@ -81,7 +81,9 @@ El favicon oficial de Stylo Gold Barber se sirve desde:
 - `public/favicon-512x512.png`
 - `public/apple-touch-icon.png` (180 px)
 
-`index.html` referencia estos archivos en lugar del favicon genérico de Vite.
+`index.html` referencia estos archivos con rutas relativas, versionado `?v=stylogold-2` para evitar caché vieja del navegador, en lugar del favicon genérico de Vite. El mismo logo oficial se muestra en el header de la aplicación.
+
+El proyecto usa `base: './'` en `vite.config.js` y rutas relativas para recursos públicos, de modo que el build funcione tanto en la raíz de un dominio como en un subdirectorio (por ejemplo GitHub Pages).
 
 ### Ubicación e Instagram
 

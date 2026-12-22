@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Clock, MapPin, Crown } from 'lucide-react';
+import { Clock, MapPin } from 'lucide-react';
+import logo from './assets/logo-stylogold.png';
 import { BARBERS, SHOP_INFO } from './config/barbers';
 import { BarberCard } from './components/BarberCard';
 import { BarberBooking } from './components/BarberBooking';
@@ -27,8 +28,12 @@ export default function App() {
       >
         {/* Header institucional */}
         <header className="text-center pb-6 border-b border-barber-border mb-6">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 mb-3">
-            <Crown className="w-6 h-6 text-gold" />
+          <div className="inline-flex items-center justify-center w-16 h-16 mb-2">
+            <img
+              src={logo}
+              alt="Logo de Stylo Gold Barber"
+              className="w-16 h-16 object-contain drop-shadow-[0_0_12px_rgba(212,175,55,0.25)]"
+            />
           </div>
           <h1 className="text-2xl font-black tracking-tight text-gold">
             {SHOP_INFO.name}
