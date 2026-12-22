@@ -1,55 +1,122 @@
-export const DEFAULT_SCHEDULE = {
-  manana: ['09:00', '09:45', '10:30', '11:15', '12:00', '12:45', '13:30'],
-  tarde: ['17:30', '18:15', '19:00', '19:45', '20:30', '21:15', '22:00', '22:30'],
-};
+import { DEFAULT_WORK_SCHEDULE } from './schedule.js';
 
-export const SERVICES = [
-  'Corte Clásico',
-  'Corte + Barba',
-  'Fade / Degradado',
-  'Perfilado de Barba',
+export function formatPrice(amount) {
+  return `$${new Intl.NumberFormat('es-AR').format(amount)}`;
+}
+
+/**
+ * Las dos cards principales de la aplicación.
+ * Cada una agrupa sus servicios con el precio actualizado.
+ */
+export const SERVICE_CATEGORIES = [
+  {
+    id: 'cortes',
+    title: 'Cortes y combinaciones',
+    description: 'Cortes clásicos, fade y combinaciones con barba o ceja.',
+    services: [
+      {
+        id: 'corte-fade',
+        name: 'Corte fade',
+        price: 12000,
+        priceLabel: formatPrice(12000),
+      },
+      {
+        id: 'corte-clasico',
+        name: 'Corte clásico',
+        price: 12000,
+        priceLabel: formatPrice(12000),
+      },
+      {
+        id: 'corte-barba',
+        name: 'Corte + barba',
+        price: 14000,
+        priceLabel: formatPrice(14000),
+      },
+      {
+        id: 'corte-ceja',
+        name: 'Corte + ceja',
+        price: 13000,
+        priceLabel: formatPrice(13000),
+      },
+      {
+        id: 'corte-completo',
+        name: 'Corte completo',
+        price: 15000,
+        priceLabel: formatPrice(15000),
+      },
+    ],
+  },
+  {
+    id: 'perfilados',
+    title: 'Perfilados',
+    description: 'Perfilado de barba y perfilado de ceja.',
+    services: [
+      {
+        id: 'perfilado-barba',
+        name: 'Perfilado de barba',
+        price: 3000,
+        priceLabel: formatPrice(3000),
+      },
+      {
+        id: 'perfilado-ceja',
+        name: 'Perfilado de ceja',
+        price: 2000,
+        priceLabel: formatPrice(2000),
+      },
+    ],
+  },
 ];
 
-export const PRICE_LIST = [
-  { id: 'srv-1', name: 'Corte Clásico', duration: '35 min', price: '$10.000' },
-  { id: 'srv-2', name: 'Fade / Degradado', duration: '45 min', price: '$12.000' },
-  { id: 'srv-3', name: 'Corte + Barba', duration: '60 min', price: '$15.000' },
-  { id: 'srv-4', name: 'Perfilado de Barba', duration: '25 min', price: '$7.000' },
-];
+export const ALL_SERVICES = SERVICE_CATEGORIES.flatMap((category) =>
+  category.services.map((service) => ({
+    ...service,
+    categoryId: category.id,
+    categoryTitle: category.title,
+  })),
+);
 
 export const SHOP_INFO = {
   name: 'STYLO GOLD BARBER',
-  address: 'Tu dirección acá',
-  city: 'Santiago del Estero',
+  address: 'Rene Dr, Av. Dr. René Favaloro 5725',
+  city: 'Santiago del Estero, G4200, Argentina',
+  fullAddress:
+    'Rene Dr, Av. Dr. René Favaloro 5725, Santiago del Estero, G4200, Argentina',
   hours: '09:00 a 14:00 hs · 17:30 a 23:00 hs',
-  googleMapsUrl: 'https://maps.google.com/?q=Santiago+del+Estero+Argentina',
-  instagramUrl: 'https://instagram.com/stylogoldbarber',
-  instagramHandle: '@stylogoldbarber',
+  googleMapsUrl:
+    'https://maps.google.com/maps/search/Stylo%20Gold%20Barber/@-27.84736962,-64.26327783,17z?hl=es',
+  instagramUrl: 'https://www.instagram.com/stylogold.barbersh/',
+  instagramHandle: '@Stylogold.barbersh',
 };
 
+/**
+ * Barberos del local. Cada uno usa su propia configuración de horarios
+ * (schedule) para calcular su disponibilidad de forma independiente.
+ *
+ * Fotografías:
+ * - public/images/barberos/luka-yegros.jpg
+ * - public/images/barberos/alejo-torrilla.jpg
+ */
 export const BARBERS = [
   {
-    id: 'barber-1',
-    name: 'Matías Gómez',
-    role: 'Master Barber · Fade & Diseños',
-    whatsapp: '5493855000001',
-    photo: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400&q=80',
-    schedule: DEFAULT_SCHEDULE,
+    id: 'luka-yegros',
+    name: 'Luka Yegros',
+    role: 'Barbero',
+    phone: '3854854608',
+    whatsapp: '5493854854608',
+    whatsappUrl: 'https://wa.me/5493854854608',
+    photo: '/images/barberos/luka-yegros.jpg',
+    photoPath: 'public/images/barberos/luka-yegros.jpg',
+    schedule: DEFAULT_WORK_SCHEDULE,
   },
   {
-    id: 'barber-2',
-    name: 'Lucas Fernández',
-    role: 'Barbero · Clásicos & Barba',
-    whatsapp: '5493855000002',
-    photo: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400&q=80',
-    schedule: DEFAULT_SCHEDULE,
-  },
-  {
-    id: 'barber-3',
-    name: 'Franco Díaz',
-    role: 'Estilista · Tijera & Color',
-    whatsapp: '5493855000003',
-    photo: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=80',
-    schedule: DEFAULT_SCHEDULE,
+    id: 'alejo-torrilla',
+    name: 'Alejo Torrilla',
+    role: 'Barbero',
+    phone: '3855853097',
+    whatsapp: '5493855853097',
+    whatsappUrl: 'https://wa.me/5493855853097',
+    photo: '/images/barberos/alejo-torrilla.jpg',
+    photoPath: 'public/images/barberos/alejo-torrilla.jpg',
+    schedule: DEFAULT_WORK_SCHEDULE,
   },
 ];

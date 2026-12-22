@@ -1,0 +1,14 @@
+Fotografías de los barberos — Stylo Gold Barber
+
+Archivos actuales:
+
+- public/images/barberos/luka-yegros.jpg -> Luka Yegros
+- public/images/barberos/alejo-torrilla.jpg -> Alejo Torrilla
+
+Recomendaciones para futuros reemplazos:
+- Proporción vertical 4:5 (por ejemplo 800 x 1000 px).
+- Formato JPG, rostro centrado y buena iluminación.
+- Las dos imágenes deben tener dimensiones y encuadre similares.
+- Si un archivo no existe o falla su carga, la aplicación muestra automáticamente un placeholder elegante.
+
+Las rutas se sirven en la web como /images/barberos/luka-yegros.jpg y /images/barberos/alejo-torrilla.jpg.

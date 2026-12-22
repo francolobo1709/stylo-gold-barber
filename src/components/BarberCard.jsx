@@ -1,32 +1,39 @@
 import { ChevronRight, Scissors } from 'lucide-react';
+import { BarberPhoto } from './BarberPhoto';
 
+/**
+ * Card principal de cada barbero, con su fotografía adelante.
+ */
 export function BarberCard({ barber, onSelect }) {
   return (
     <button
       type="button"
       onClick={() => onSelect(barber)}
-      className="w-full flex items-center gap-4 p-3.5 rounded-2xl bg-barber-surface border border-barber-border hover:border-gold active:scale-[0.98] transition text-left"
+      aria-label={`Solicitar turno con ${barber.name}`}
+      className="group w-full rounded-3xl bg-barber-surface border border-gold-dark/50 p-3 text-left shadow-lg shadow-black/30 transition hover:border-gold active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
     >
-      <img
-        src={barber.photo}
-        alt={barber.name}
-        className="w-16 h-16 rounded-xl object-cover border border-gold-dark/60 shrink-0"
+      <BarberPhoto
+        barber={barber}
+        loading="eager"
+        className="aspect-[4/5] w-full rounded-2xl border border-gold-dark/40"
       />
 
-      <div className="flex-1 min-w-0">
-        <h3 className="text-barber-text font-bold text-base truncate">
-          {barber.name}
-        </h3>
-        <p className="text-barber-muted text-xs flex items-center gap-1.5 mt-0.5 truncate">
-          <Scissors className="w-3.5 h-3.5 text-gold shrink-0" />
-          {barber.role}
-        </p>
-        <span className="inline-block mt-2 text-[11px] font-semibold text-gold-light bg-gold/10 px-2.5 py-0.5 rounded-full">
-          Ver turnos disponibles
+      <div className="mt-3 flex items-center justify-between gap-2 px-1 pb-1">
+        <div className="min-w-0">
+          <h3 className="truncate text-base font-extrabold text-barber-text">
+            {barber.name}
+          </h3>
+          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-barber-muted">
+            <Scissors className="h-3.5 w-3.5 shrink-0 text-gold" />
+            {barber.role}
+          </p>
+        </div>
+
+        <span className="flex shrink-0 items-center gap-1 rounded-full bg-gold/15 border border-gold/40 px-2.5 py-1.5 text-[11px] font-bold text-gold-light transition group-hover:border-gold">
+          Solicitar turno
+          <ChevronRight className="h-3.5 w-3.5" />
         </span>
       </div>
-
-      <ChevronRight className="w-5 h-5 text-gold shrink-0" />
     </button>
   );
 }

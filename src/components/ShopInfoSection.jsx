@@ -1,6 +1,5 @@
-import { useState } from 'react';
-import { MapPin, Tag, ChevronDown, ExternalLink } from 'lucide-react';
-import { PRICE_LIST, SHOP_INFO } from '../config/barbers';
+import { MapPin, ExternalLink, Navigation } from 'lucide-react';
+import { SHOP_INFO } from '../config/barbers';
 
 function InstagramIcon({ className }) {
   return (
@@ -22,86 +21,60 @@ function InstagramIcon({ className }) {
 }
 
 export function ShopInfoSection() {
-  const [showPrices, setShowPrices] = useState(false);
-
   return (
     <section aria-label="Información del local" className="space-y-3 pt-2">
-      {/* Accesos rápidos: Ubicación e Instagram */}
-      <div className="grid grid-cols-2 gap-2.5">
-        <a
-          href={SHOP_INFO.googleMapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-between gap-2 p-3 rounded-xl bg-barber-surface border border-barber-border hover:border-gold active:scale-[0.98] transition"
-        >
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-gold/10 text-gold shrink-0">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="flex flex-col justify-between gap-3 rounded-2xl bg-barber-surface border border-barber-border p-4">
+          <div className="flex items-start gap-3">
+            <span className="flex items-center justify-center w-9 h-9 rounded-lg bg-gold/10 text-gold shrink-0">
               <MapPin className="w-4 h-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-xs font-bold text-barber-text truncate">Cómo llegar</p>
-              <p className="text-[11px] text-barber-muted truncate">Google Maps</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-gold-light">
+                Ubicación
+              </p>
+              <p className="mt-1 text-sm text-barber-text leading-relaxed">
+                {SHOP_INFO.fullAddress}
+              </p>
             </div>
           </div>
-          <ExternalLink className="w-3.5 h-3.5 text-barber-muted shrink-0" />
-        </a>
+          <a
+            href={SHOP_INFO.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[44px] flex items-center justify-center gap-2 rounded-xl bg-gold/15 border border-gold/40 px-3 py-2 text-xs font-bold text-gold-light hover:border-gold transition"
+          >
+            <Navigation className="w-4 h-4 shrink-0" />
+            Cómo llegar
+            <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" />
+          </a>
+        </div>
 
-        <a
-          href={SHOP_INFO.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-between gap-2 p-3 rounded-xl bg-barber-surface border border-barber-border hover:border-gold active:scale-[0.98] transition"
-        >
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-gold/10 text-gold shrink-0">
+        <div className="flex flex-col justify-between gap-3 rounded-2xl bg-barber-surface border border-barber-border p-4">
+          <div className="flex items-start gap-3">
+            <span className="flex items-center justify-center w-9 h-9 rounded-lg bg-gold/10 text-gold shrink-0">
               <InstagramIcon className="w-4 h-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-xs font-bold text-barber-text truncate">Instagram</p>
-              <p className="text-[11px] text-barber-muted truncate">
+              <p className="text-xs font-bold uppercase tracking-wider text-gold-light">
+                Instagram
+              </p>
+              <p className="mt-1 text-sm font-semibold text-barber-text break-words">
                 {SHOP_INFO.instagramHandle}
               </p>
             </div>
           </div>
-          <ExternalLink className="w-3.5 h-3.5 text-barber-muted shrink-0" />
-        </a>
-      </div>
-
-      {/* Acordeón de lista de precios */}
-      <div className="rounded-2xl bg-barber-surface border border-barber-border overflow-hidden">
-        <button
-          type="button"
-          onClick={() => setShowPrices((prev) => !prev)}
-          aria-expanded={showPrices}
-          className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-barber-border/20 transition"
-        >
-          <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold-light">
-            <Tag className="w-4 h-4 text-gold" />
-            Lista de precios
-          </span>
-          <ChevronDown
-            className={`w-4 h-4 text-gold transition-transform duration-200 ${
-              showPrices ? 'rotate-180' : ''
-            }`}
-          />
-        </button>
-
-        {showPrices && (
-          <ul className="divide-y divide-barber-border border-t border-barber-border px-4">
-            {PRICE_LIST.map((item) => (
-              <li
-                key={item.id}
-                className="flex items-center justify-between py-2.5 text-sm"
-              >
-                <div>
-                  <p className="font-semibold text-barber-text">{item.name}</p>
-                  <p className="text-[11px] text-barber-muted">{item.duration}</p>
-                </div>
-                <span className="font-extrabold text-gold">{item.price}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+          <a
+            href={SHOP_INFO.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[44px] flex items-center justify-center gap-2 rounded-xl bg-barber-bg border border-barber-border px-3 py-2 text-xs font-bold text-gold-light hover:border-gold transition"
+          >
+            <InstagramIcon className="w-4 h-4 shrink-0" />
+            Ver perfil de Instagram
+            <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" />
+          </a>
+        </div>
       </div>
     </section>
   );
