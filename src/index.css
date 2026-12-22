@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fondos y superficies */
+  --color-barber-bg: #0A0A0A;
+  --color-barber-surface: #18181B;
+  --color-barber-border: #2E2E33;
+
+  /* Dorados de marca */
+  --color-gold-light: #FCE38A;
+  --color-gold: #F5B727;
+  --color-gold-dark: #B87414;
+
+  /* Tipografía */
+  --color-barber-text: #F8F8F8;
+  --color-barber-muted: #A1A1AA;
+
+  /* Acentos semánticos */
+  --color-barber-red: #C81E2B;
+  --color-barber-blue: #1E5AA8;
+}
